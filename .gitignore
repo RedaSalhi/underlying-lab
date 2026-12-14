@@ -1,0 +1,13 @@
+.venv/
+.cache/
+.env
+.playwright-mcp/
+__pycache__/
+# local and generated
+*.pdf
+web/data/
+edge/node_modules/
+edge/.wrangler/
+.impeccable/
+.DS_Store
+*.tmp

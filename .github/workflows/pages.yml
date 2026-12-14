@@ -1,0 +1,73 @@
+# Builds the market data file from live sources and publishes the static site to GitHub Pages.
+# Runs on every push to main, every 6 hours on weekdays, and on demand.
+name: Build data and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 */6 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # Yahoo rate-limits bursts: reuse the last run's snapshots (6h TTL) so a refresh only
+      # re-reads what has expired.
+      - name: Restore market cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: market-${{ github.run_id }}
+          restore-keys: market-
+
+      - name: Build market data
+        run: python -m backend.build_static --out web/data/market.json
+
+      - name: Check the data before publishing
+        run: |
+          python - <<'EOF'
+          import json, collections
+          d = json.load(open("web/data/market.json"))
+          eq = d["equities"]
+          vias = collections.Counter((e.get("implied") or {}).get("via") for e in eq)
+          print(f"{len(eq)} names, implied vol sources {dict(vias)}, curves {list(d['curves'])}")
+          assert len(eq) >= 500, "too few names: keeping the previous deployment"
+          assert {"EUR", "USD"} <= set(d["curves"]), "a discount curve is missing"
+          EOF
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

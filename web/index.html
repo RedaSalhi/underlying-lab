@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f5f1" />
+  <title>Underlying Lab — structured product research</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23132b4f%27/%3E%3Cpath d=%27M4 12V8m3 4V5m3 7V7m3 5V4%27 stroke=%27white%27 stroke-width=%271.4%27 stroke-linecap=%27round%27/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Underlying Lab, reload">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18" /><path d="M5 17V11M9 17V8M13 17V12M17 17V6" /><circle cx="17" cy="6" r="1.6" /></svg>
+      <span>Underlying&nbsp;Lab</span>
+    </a>
+    <div class="feed" id="feed" aria-live="polite">
+      <span class="feed-dot" data-state="loading"></span>
+      <span id="feed-text">Connecting to market data…</span>
+    </div>
+    <nav class="masthead-actions">
+      <button type="button" class="link-button" id="open-method">Methodology</button>
+      <button type="button" class="button ghost" id="export-button" aria-label="Export CSV" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" /></svg><span class="hide-sm">Export CSV</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <!-- ============================================================ TERM SHEET -->
+    <aside class="sheet" aria-label="Product terms and screening universe">
+      <form id="terms-form" novalidate>
+        <section class="sheet-section">
+          <header class="sheet-head">
+            <p class="eyebrow">Indicative term sheet</p>
+            <h2 class="product-title">
+              <span class="visually-hidden" id="product-label">Product</span>
+              <span class="product-picker" id="product-picker">
+                <button type="button" class="product-trigger" id="product-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="product-menu" aria-labelledby="product-label product-name">
+                  <span id="product-name"></span>
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75l3-3"/></svg>
+                </button>
+                <ul class="product-menu" id="product-menu" role="listbox" tabindex="-1" aria-labelledby="product-label" data-open="false"></ul>
+              </span>
+              <span class="product-sub">single underlying</span>
+            </h2>
+          </header>
+          <p class="product-summary" id="product-summary"></p>
+
+          <div class="solve-for">
+            <span class="mini-label" id="solve-label">Solve for</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="solve-label" id="solve-group"></div>
+          </div>
+
+          <label class="target-field">
+            <span id="target-label">Target coupon</span>
+            <span class="target-input"><input id="target" type="number" inputmode="decimal" step="0.25" value="8" /><i id="target-unit">% p.a.</i></span>
+          </label>
+
+          <p class="mini-label fixed-label">Fixed terms</p>
+          <dl class="terms" id="product-terms"></dl>
+
+          <figure class="payoff" aria-labelledby="payoff-caption">
+            <svg id="payoff-svg" viewBox="0 0 320 150" role="img" aria-label="Redemption at maturity as a function of the final level of the underlying"></svg>
+            <figcaption id="payoff-caption"></figcaption>
+          </figure>
+        </section>
+
+        <section class="sheet-section">
+          <header class="sheet-head">
+            <p class="eyebrow">Investment universe</p>
+          </header>
+
+          <div class="segmented" role="radiogroup" aria-label="Region" id="region-group">
+            <label><input type="radio" name="region" value="Eurozone" checked /><span>Eurozone</span></label>
+            <label><input type="radio" name="region" value="United States" /><span>United States</span></label>
+            <label><input type="radio" name="region" value="All" /><span>Both</span></label>
+          </div>
+
+          <dl class="terms">
+            <div class="term"><dt><label for="sector">Sector</label></dt><dd><select id="sector" name="sector"><option>All sectors</option></select></dd></div>
+            <div class="term"><dt><label for="min-cap">Min. market cap</label></dt><dd class="unit"><input id="min-cap" name="min_market_cap" type="number" step="5" min="0" value="10" /><i>€bn</i></dd></div>
+            <div class="term"><dt><label for="min-adv">Min. value traded <small>daily, 3m avg.</small></label></dt><dd class="unit"><input id="min-adv" name="min_adv" type="number" step="5" min="0" value="20" /><i>€m</i></dd></div>
+            <div class="term"><dt><label for="max-vol">Max. volatility</label></dt><dd class="unit"><input id="max-vol" name="max_vol" type="number" step="5" min="5" max="150" value="45" /><i>%</i></dd></div>
+            <div class="term"><dt><label for="vol-source">Volatility input</label></dt><dd>
+              <select id="vol-source" name="vol_source">
+                <option value="auto" selected>Best available</option><option value="realized">Realised 1y only</option>
+              </select></dd></div>
+            <div class="term"><dt><label for="require-implied">Option-implied names only<small>listed or US-listing options</small></label></dt><dd>
+              <input type="checkbox" id="require-implied" class="toggle" /></dd></div>
+          </dl>
+
+          <div class="tickers">
+            <label for="add-ticker" class="mini-label">Price a specific underlying</label>
+            <div class="ticker-add">
+              <input id="add-ticker" type="text" placeholder="Yahoo ticker, e.g. ASML.AS, NVDA" autocomplete="off" spellcheck="false" />
+              <button type="button" class="button ghost" id="add-ticker-button">Add</button>
+            </div>
+            <p class="field-message" id="ticker-message" role="status"></p>
+            <ul class="chips" id="include-chips" aria-label="Added underlyings"></ul>
+            <ul class="chips muted" id="exclude-chips" aria-label="Excluded underlyings"></ul>
+          </div>
+        </section>
+
+        <div class="sheet-run">
+          <button type="submit" class="button primary" id="run-button">
+            <span class="run-label">Solve universe</span>
+            <kbd>⌘↵</kbd>
+          </button>
+          <button type="button" class="link-button" id="reset-button">Reset terms</button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- ============================================================ RESULTS -->
+    <main class="results" id="results">
+      <header class="results-head">
+        <p class="eyebrow" id="results-eyebrow">Reverse pricing</p>
+        <h1 id="question">Which underlying funds this note?</h1>
+        <p class="terms-line" id="terms-line"></p>
+      </header>
+
+      <section class="ladder-block" aria-labelledby="ladder-title">
+        <div class="block-head">
+          <h2 id="ladder-title">Solved value by underlying</h2>
+          <p class="summary" id="summary"></p>
+        </div>
+        <div class="ladder" id="ladder">
+          <svg id="ladder-svg" role="img" aria-label="Distribution of modelled coupons relative to the target"></svg>
+          <div class="ladder-tip" id="ladder-tip" hidden></div>
+        </div>
+      </section>
+
+      <section class="table-block" aria-labelledby="table-title">
+        <div class="block-head table-controls">
+          <h2 id="table-title" class="visually-hidden">Ranked candidates</h2>
+          <div class="tabs" role="tablist" aria-label="Ranking" id="ranking-tabs">
+            <button role="tab" data-rank="closest" aria-selected="true">Closest to target</button>
+            <button role="tab" data-rank="best" aria-selected="false" id="rank-best">Best terms</button>
+            <button role="tab" data-rank="risk" aria-selected="false">Lowest loss risk</button>
+            <button role="tab" data-rank="liquidity" aria-selected="false">Most liquid</button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+            <input type="search" id="search" placeholder="Filter names" aria-label="Filter candidates by name or ticker" />
+          </label>
+        </div>
+
+        <div class="table-scroll" id="table-scroll">
+          <table class="grid" id="grid">
+            <thead><tr id="grid-head"></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="empty" id="empty" hidden></div>
+        </div>
+        <p class="table-foot" id="table-foot"></p>
+      </section>
+
+      <section class="shortlist-block" id="shortlist" aria-labelledby="shortlist-title">
+        <div class="block-head">
+          <h2 id="shortlist-title">Shortlist</h2>
+          <p class="summary" id="shortlist-summary">Tick up to four names in the table to compare them side by side.</p>
+        </div>
+        <div class="compare" id="compare"></div>
+
+        <div class="ask" id="ask">
+          <div class="ask-head">
+            <h3>Ask about these results</h3>
+            <p id="ask-note">Answers are generated from the engine output shown on this page, never from the model's own assumptions.</p>
+          </div>
+          <form class="ask-form" id="ask-form">
+            <input id="ask-input" type="text" maxlength="600" placeholder="Why is one underlying closer to target than another?" autocomplete="off" />
+            <button type="submit" class="button primary" id="ask-button">Ask</button>
+          </form>
+          <div class="suggestions" id="suggestions"></div>
+          <div class="answer" id="answer" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <details class="rejected" id="rejected">
+        <summary><span id="rejected-title">Rejected names</span></summary>
+        <ul id="rejected-list"></ul>
+      </details>
+
+      <footer class="results-foot">
+        <p>Indicative research only. Coupons are fair values from a Monte Carlo model with flat volatility, not quotes or executable prices. Probabilities are risk-neutral.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ============================================================ CANDIDATE FILE -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-inner"></div>
+  </aside>
+
+  <dialog class="method" id="method">
+    <form method="dialog" class="method-close"><button class="icon-button" aria-label="Close methodology">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg></button></form>
+    <article>
+      <p class="eyebrow">Methodology</p>
+      <h2>How a term is solved</h2>
+      <p>Pick a product and the term to solve for; every other term is fixed. For each eligible underlying the engine simulates 20,000 risk-neutral price paths (10,000 antithetic pairs, geometric Brownian motion on the live forward curve) and finds the value of that term which makes the note worth its issue price net of fees: <em>PV(x) = 100 − fees</em>. Every underlying sees the same random shocks, so differences in the ranking come from market inputs, not from simulation noise.</p>
+      <p>Coupons and participation enter the payoff linearly, so <em>PV(x) = A + x·B</em> and the solution is exact. Barriers, protection levels and caps move the value monotonically and are solved by regula falsi on the same paths. The ± shown is the Monte Carlo standard error on the solved term.</p>
+      <h3>Products</h3>
+      <ul>
+        <li><b>Athena autocall</b>: on each date after the non-call period, at or above the autocall barrier the note redeems at 100 plus all coupons accrued. At maturity: above the final barrier 100 plus all coupons; above protection 100; below it 100 × final level.</li>
+        <li><b>Phoenix autocall</b>: a coupon on each date the stock is at or above the coupon barrier (with memory, missed coupons are caught up); same autocall and protection mechanics, without the accrued coupon on redemption.</li>
+        <li><b>Barrier reverse convertible</b>: guaranteed coupons. At maturity the investor gets 100, unless the barrier was breached and the stock ends below its initial level, in which case 100 × final level. A continuous barrier is simulated on weekly steps with the Broadie-Glasserman-Kou correction.</li>
+        <li><b>Participation note</b>: 100 × max(floor, min(final, 1)) plus participation × the rise above the initial level, up to the cap.</li>
+        <li><b>Twin Win</b>: above the initial level, 100 plus upside participation × the rise (capped if set). Below it, while the knock-out barrier holds, 100 plus downside participation × the fall: a loss becomes a gain. Once the barrier is breached, 100 × final level. The investor is long a call and a down-and-out put, funded by the interest on the notional and the dividends given up.</li>
+      </ul>
+      <h3>Market data</h3>
+      <dl class="sources">
+        <dt>Spot, history, dividends, volume, market cap</dt><dd>Yahoo Finance, daily closes over two years. Dividend yield is trailing twelve-month cash dividends over spot.</dd>
+        <dt>Volatility, in order of preference</dt><dd><b>IV</b>: implied from the stock's own listed options (US names), solved by Black-Scholes from bid/ask mids, or recent trades re-based to the underlying's close that day, near the money on the expiry closest to one year. <b>ADR</b>: for euro area names with a US listing that has options, that listing's implied vol × (local realised / US-line realised), which strips out the EUR/USD component. <b>IVx</b>: for names with no options, realised 1y vol × the Euro Stoxx 50 implied/realised ratio measured on FEZ options. <b>HV</b>: realised 1y only, as a last resort. The 90% put skew is reported, not used.</dd>
+        <dt>EUR rates</dt><dd>ECB euro area AAA government spot curve.</dd>
+        <dt>USD rates</dt><dd>US Treasury par yield curve, converted to continuous rates.</dd>
+      </dl>
+      <h3>What this is not</h3>
+      <p>Volatility is flat: no smile, no term structure, no stochastic volatility, so downside puts are typically underpriced and fair coupons for skewed names are understated. A one-year implied vol is used for longer products. There is no dividend term structure, no repo or borrow cost, and the issuer's funding and margin are your inputs, not market data. Use these figures to compare and shortlist underlyings, then price the shortlist on a desk system.</p>
+    </article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102c4a" />
+    <title>Underlying Lab — Autocall research</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-inner">
+        <a class="brand" href="#workspace" aria-label="Underlying Lab home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name">underlying<span>lab</span></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">R</span>
+          <span class="workspace-copy"><strong>Research desk</strong><small>Personal workspace</small></span>
+        </div>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <a class="nav-link active" href="#workspace" aria-current="page" aria-label="Underlying search">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v11H3zM3 8h14M7 8v7.5" /></svg>
+            <span>Underlying search</span>
+            <span class="nav-count">01</span>
+          </a>
+          <a class="nav-link" href="#comparison-panel" id="shortlist-nav" aria-label="Shortlist">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10v13l-5-3-5 3z" /></svg>
+            <span>Shortlist</span>
+            <span class="nav-count" id="nav-shortlist-count">0</span>
+          </a>
+          <button class="nav-link" type="button" id="methodology-nav" aria-label="Methodology">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 9v4M10 6.5h.01" /></svg>
+            <span>Methodology</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-status"><span class="status-pulse"></span><span>Demo environment</span></div>
+          <div class="user-profile">
+            <span class="profile-avatar">AL</span>
+            <span class="profile-copy"><strong>Alex Laurent</strong><small>Structuring</small></span>
+          </div>
+        </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="workspace">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Research</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg><strong>Underlying search</strong></div>
+          <div class="topbar-actions">
+            <span class="market-stamp"><span class="stamp-dot"></span>SYNTHETIC DATA</span>
+            <span class="topbar-date">14 Dec 2026</span>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>STRUCTURED PRODUCTS · SINGLE UNDERLYING</div>
+              <h1>Find the right underlying.</h1>
+              <p class="heading-subtitle">Set your target economics. Compare the names that could support them.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button-secondary" id="reset-button" type="button">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8a6 6 0 1 1 1.5 4M3 4v4h4" /></svg>
+                Reset
+              </button>
+              <button class="button button-primary" id="run-button" type="button">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v13M2.5 9h13M4.4 4.4l9.2 9.2M13.6 4.4l-9.2 9.2" /></svg>
+                Run screen
+                <span class="button-shortcut">↵</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="notice-banner" role="note">
+            <span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="M9 8v4M9 5.5h.01"/></svg></span>
+            <p><strong>Illustrative research only.</strong> Market inputs and model outputs on this screen are synthetic. This is not a market quote or executable price.</p>
+            <button type="button" class="notice-dismiss" aria-label="Dismiss note" id="dismiss-notice">×</button>
+          </div>
+
+          <section class="workbench" aria-label="Autocall configuration and screening results">
+            <aside class="setup-panel" aria-label="Product and universe settings">
+              <div class="panel-topline">
+                <div><span class="section-overline">PRODUCT CONFIGURATION</span><div class="setting-title"><h2>Autocall Athena</h2><span class="sample-tag">DEMO TERMS</span></div></div>
+              </div>
+              <label class="field-label" for="target-coupon">Target coupon <span>per annum</span></label>
+              <div class="input-with-suffix"><input id="target-coupon" type="number" min="0" max="20" step="0.1" value="5.0" inputmode="decimal" /><span>%</span></div>
+              <div class="field-row">
+                <label class="field-group"><span class="field-label">Maturity</span><span class="select-wrap"><select id="maturity"><option value="3">3 years</option><option value="4">4 years</option><option value="5" selected>5 years</option><option value="6">6 years</option></select><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></label>
+                <label class="field-group"><span class="field-label">Observation</span><span class="select-wrap"><select id="frequency"><option value="monthly">Monthly</option><option value="quarterly" selected>Quarterly</option><option value="semiannual">Semiannual</option></select><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></label>
+              </div>
+              <div class="field-row barrier-row">
+                <label class="field-group"><span class="field-label">Autocall barrier</span><span class="input-with-suffix small-input"><input id="autocall-barrier" type="number" min="50" max="150" value="100" /><span>%</span></span></label>
+                <label class="field-group"><span class="field-label">Coupon barrier</span><span class="input-with-suffix small-input"><input id="coupon-barrier" type="number" min="30" max="100" value="60" /><span>%</span></span></label>
+              </div>
+
+              <div class="journey-block">
+                <div class="journey-heading"><span class="section-overline">OBSERVATION JOURNEY</span><span id="observation-count">20 dates</span></div>
+                <div class="journey-route" id="journey-route" role="img" aria-label="Quarterly observation dates">
+                  <div class="route-track"><span class="route-progress"></span></div>
+                  <div class="route-stops" id="route-stops" aria-hidden="true"></div>
+                </div>
+                <div class="route-legend"><span><i class="legend-dot call"></i>Autocall check</span><span><i class="legend-dot coupon"></i>Coupon check</span></div>
+              </div>
+
+              <div class="panel-divider"></div>
+              <div class="panel-topline universe-title">
+                <div><span class="section-overline">INVESTMENT UNIVERSE</span><div class="setting-title"><h3>Screen criteria</h3><span class="sample-tag">FILTER PRESET</span></div></div>
+                <button class="text-button" type="button" id="clear-filters">Clear</button>
+              </div>
+              <label class="field-group compact-field"><span class="field-label">Region</span><span class="select-wrap"><select id="region"><option value="Europe" selected>Europe</option><option value="Global">Global developed</option><option value="United States">United States</option></select><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></label>
+              <label class="field-group compact-field"><span class="field-label">Sector</span><span class="select-wrap"><select id="sector"><option value="All sectors" selected>All sectors</option><option value="Technology">Technology</option><option value="Healthcare">Healthcare</option><option value="Industrials">Industrials</option><option value="Consumer">Consumer</option><option value="Financials">Financials</option></select><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></label>
+              <div class="range-heading"><label class="field-label" for="min-cap">Minimum market cap</label><strong id="cap-value">€10bn</strong></div>
+              <input class="range-input" id="min-cap" type="range" min="0" max="50" step="5" value="10" />
+              <div class="range-ends"><span>Any size</span><span>€50bn+</span></div>
+              <div class="field-row final-filters">
+                <label class="field-group"><span class="field-label">Max. volatility</span><span class="select-wrap"><select id="max-vol"><option value="30">30%</option><option value="40" selected>40%</option><option value="50">50%</option><option value="100">No limit</option></select><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></label>
+                <label class="field-group"><span class="field-label">Min. liquidity</span><span class="select-wrap"><select id="min-liquidity"><option value="70">High</option><option value="55" selected>Medium</option><option value="0">Any</option></select><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></label>
+              </div>
+              <div class="assumption-link"><span class="assumption-dot"></span><span>Model assumptions</span><button type="button" id="assumptions-open" aria-label="Open model assumptions">View <svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+            </aside>
+
+            <section class="results-panel" aria-label="Screening results">
+              <div class="results-header">
+                <div>
+                  <div class="results-title-line"><h2>Candidate underlyings</h2><span class="result-count" id="result-count">12 names</span></div>
+                  <p class="results-subtitle" id="results-subtitle">Ranked for a 5.0% target coupon · Europe · All sectors</p>
+                </div>
+                <div class="results-actions">
+                  <label class="rank-select-wrap"><span>Rank</span><select id="ranking-mode" aria-label="Rank candidates"><option value="closest">Closest to target</option><option value="economics">Best economics</option><option value="risk">Lowest modelled risk</option><option value="liquidity">Most liquid</option><option value="adjusted">Risk-adjusted</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label>
+                  <label class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.8" cy="7.8" r="5.4"/><path d="m12 12 3.7 3.7"/></svg><input id="search" type="search" placeholder="Find a company" aria-label="Find a company" /></label>
+                  <button class="button button-secondary export-button" id="export-button" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.5 8 9 11.5 12.5 8M3 12.5v3h12v-3" /></svg>Export</button>
+                </div>
+              </div>
+
+              <div class="data-quality-row"><span class="data-quality"><span class="quality-check">✓</span> Synthetic demo values</span><span class="last-run" id="last-run">Model run · just now</span><span class="data-quality-info">ⓘ Indicative estimates</span></div>
+              <p class="table-scroll-hint">Swipe horizontally to see recall, loss, volatility, and liquidity <span aria-hidden="true">→</span></p>
+              <div class="table-wrap">
+                <table class="candidate-table">
+                  <thead><tr>
+                    <th class="select-col"><span class="sr-only">Shortlist</span></th>
+                    <th><button class="sort-button" data-sort="name" type="button">UNDERLYING <svg viewBox="0 0 12 12"><path d="m3 4 3 3 3-3"/></svg></button></th>
+                    <th><button class="sort-button" data-sort="coupon" type="button">MODELLED COUPON <svg viewBox="0 0 12 12"><path d="m3 4 3 3 3-3"/></svg></button></th>
+                    <th><button class="sort-button" data-sort="gap" type="button">VS TARGET <svg viewBox="0 0 12 12"><path d="m3 4 3 3 3-3"/></svg></button></th>
+                    <th><button class="sort-button" data-sort="recall" type="button">P(RECALL) <svg viewBox="0 0 12 12"><path d="m3 4 3 3 3-3"/></svg></button></th>
+                    <th><button class="sort-button" data-sort="loss" type="button">P(LOSS) <svg viewBox="0 0 12 12"><path d="m3 4 3 3 3-3"/></svg></button></th>
+                    <th><button class="sort-button" data-sort="volatility" type="button">VOL. <svg viewBox="0 0 12 12"><path d="m3 4 3 3 3-3"/></svg></button></th>
+                    <th><button class="sort-button" data-sort="liquidity" type="button">LIQUIDITY <svg viewBox="0 0 12 12"><path d="m3 4 3 3 3-3"/></svg></button></th>
+                    <th class="row-action-col"><span class="sr-only">Details</span></th>
+                  </tr></thead>
+                  <tbody id="candidate-rows"></tbody>
+                </table>
+                <div class="empty-state" id="empty-state" hidden>
+                  <span class="empty-route" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <h3>No candidates match these criteria</h3>
+                  <p>Widen a filter or clear the search to see more names.</p>
+                  <button class="button button-secondary" id="empty-reset" type="button">Clear filters</button>
+                </div>
+              </div>
+              <div class="table-footer"><span id="showing-count">Showing 12 of 12 synthetic names</span><span class="footer-note">Illustrative model · No live market inputs</span></div>
+
+              <section class="comparison-panel" id="comparison-panel" aria-label="Selected candidate comparison">
+                <div class="comparison-heading">
+                  <div><span class="section-overline">PAYOFF FEASIBILITY</span><h3 id="comparison-title">Target economics at a glance</h3></div>
+                  <div class="comparison-controls"><span class="comparison-status" id="comparison-status">Select up to 3 names to compare</span><button class="text-button" id="clear-selection" type="button" hidden>Clear selection</button></div>
+                </div>
+                <div class="comparison-content" id="comparison-content">
+                  <div class="comparison-route" id="comparison-route"></div>
+                  <div class="comparison-placeholder"><span class="placeholder-route"><i></i><i></i><i></i></span><span>Shortlist names in the table to compare their payoff profiles.</span></div>
+                </div>
+              </section>
+            </section>
+          </section>
+
+          <footer class="page-footer"><span>Underlying Lab <span class="footer-separator">/</span> Prototype v0.1</span><span>Model outputs use synthetic inputs and simplified assumptions.</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <div class="dialog-header"><div><span class="section-overline">UNDERLYING PROFILE</span><h2 id="detail-title">Company</h2></div><button class="dialog-close" type="button" aria-label="Close details">×</button></div>
+      <div id="detail-content"></div>
+      <div class="dialog-actions"><button class="button button-secondary dialog-close" type="button">Close</button><button class="button button-primary" type="button" id="detail-shortlist">Add to shortlist</button></div>
+    </dialog>
+
+    <dialog class="detail-dialog assumptions-dialog" id="assumptions-dialog" aria-labelledby="assumptions-title">
+      <div class="dialog-header"><div><span class="section-overline">TRANSPARENT BY DESIGN</span><h2 id="assumptions-title">Model assumptions</h2></div><button class="dialog-close" type="button" aria-label="Close assumptions">×</button></div>
+      <p class="dialog-intro">These figures are generated from a synthetic universe using simplified assumptions. They are for workflow demonstration only.</p>
+      <dl class="assumption-list">
+        <div><dt>Market data</dt><dd>All spot, volatility, dividend, and liquidity inputs are synthetic.</dd></div>
+        <div><dt>Coupon estimate</dt><dd>A deterministic synthetic starting estimate adjusted for maturity, barriers, and observation frequency. No calibrated volatility surface is used.</dd></div>
+        <div><dt>Probabilities</dt><dd>Synthetic starting estimates adjusted for maturity and barrier settings. They are not forecasts or Monte Carlo results.</dd></div>
+        <div><dt>Valuation</dt><dd>No issuer funding curve, distribution margin, hedging cost, or live market quote is included.</dd></div>
+      </dl>
+      <div class="dialog-actions"><button class="button button-primary dialog-close" type="button">Understood</button></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

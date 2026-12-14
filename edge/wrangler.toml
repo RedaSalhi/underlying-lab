@@ -1,0 +1,11 @@
+name = "underlying-lab-edge"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Origins allowed to call the Worker: the GitHub Pages site and local development.
+ALLOWED_ORIGINS = "https://redasalhi.github.io,http://127.0.0.1:8790,http://localhost:8765,http://127.0.0.1:8765"
+GROQ_MODEL = "openai/gpt-oss-120b"
+
+# Secret, set once with:  npx wrangler secret put GROQ_API_KEY
